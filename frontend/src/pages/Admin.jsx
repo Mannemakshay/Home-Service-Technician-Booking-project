@@ -47,6 +47,12 @@ function Admin() {
       setReviews(reviewsData.reviews || []);
     } catch (error) {
       console.error("Error fetching dashboard data:", error);
+      
+      if (error.response && error.response.status === 401) {
+        handleLogout();
+        return;
+      }
+
       setError("Failed to fetch dashboard data");
       
       // Set mock data for testing

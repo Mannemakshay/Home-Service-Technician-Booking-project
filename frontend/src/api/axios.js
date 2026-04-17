@@ -9,10 +9,18 @@ API.interceptors.request.use((req) => {
   const token = localStorage.getItem("token");
   const adminToken = localStorage.getItem("adminToken");
   
-  if (token) {
-    req.headers.Authorization = `Bearer ${token}`;
-  } else if (adminToken) {
-    req.headers.Authorization = `Bearer ${adminToken}`;
+  if (req.headers.Authorization || req.headers.authorization) {
+    return req;
+  }
+  
+  if (req.url && req.url.includes("/admin")) {
+    if (adminToken) {
+      req.headers.Authorization = `Bearer ${adminToken}`;
+    }
+  } else {
+    if (token) {
+      req.headers.Authorization = `Bearer ${token}`;
+    }
   }
   
   return req;
